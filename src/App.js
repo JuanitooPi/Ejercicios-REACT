@@ -1,24 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from 'react';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import Header from './components/Header';
+import ProductList from './components/ProductList';
+import Cart from './components/Cart';
+import ContactForm from './components/ContactForm';
 
 function App() {
+  const [carrito, setCarrito] = useState([]);
+
+  const handleAgregar = (producto) => setCarrito([...carrito, producto]);
+  const handleEliminar = (index) => setCarrito(carrito.filter((_, i) => i !== index));
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Header cantidadCarrito={carrito.length} />
+      <Routes>
+        <Route path="/" element={<ProductList onAgregar={handleAgregar} />} />
+        <Route path="/carrito" element={<Cart carrito={carrito} onEliminar={handleEliminar} />} />
+        <Route path="/contacto" element={<ContactForm />} />
+      </Routes>
+    </Router>
   );
 }
 
